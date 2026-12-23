@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import {
   Star,
+  Navigation,
   MapPin,
   Phone,
   Clock,
@@ -19,7 +20,6 @@ import {
   Award,
   ShieldCheck,
   Heart,
-  Navigation,
   X,
   Menu as MenuIcon,
   CheckCircle2,
@@ -30,52 +30,49 @@ import {
 } from "lucide-react";
 
 // ============================================================
-// BUSINESS DATA - Extracted from Google Maps
+// SAMPLE DATA - fictional restaurant for a concept demo
 // ============================================================
 const BUSINESS = {
-  name: "YÚ by Toki",
+  name: "Lantern & Ash",
   category: "Chinese Restaurant",
-  rating: 4.8,
-  reviewCount: 94,
-  address: "Kingdom Centre, Al Olaya, Riyadh 12214, Saudi Arabia",
-  locatedIn: "Al Mamlaka Social Dining",
-  phone: "+966 54 097 0312",
+  address: "Sample address, Riyadh, Saudi Arabia",
+  phone: "+966 5X XXX XXXX",
   hours: "Open · Closes 1 AM",
   services: ["Dine-in", "Takeaway", "No-contact delivery"],
   features: ["Premium Location", "Social Dining", "Late Night Dining"],
   signatureDishes: [
-    { name: "Xiao Long Bao", mentions: 2, desc: "Handcrafted soup dumplings with rich, savory broth" },
-    { name: "Crispy Duck", mentions: 2, desc: "Golden-crispy skin with tender, flavorful meat" },
-    { name: "Chicken Sweet & Sour", mentions: 2, desc: "Classic balance of tangy and sweet perfection" },
+    { name: "Xiao Long Bao", desc: "Handcrafted soup dumplings with rich, savory broth" },
+    { name: "Crispy Duck", desc: "Golden-crispy skin with tender, flavorful meat" },
+    { name: "Chicken Sweet & Sour", desc: "Classic balance of tangy and sweet perfection" },
   ],
   keywords: ["welcoming staff", "tasty", "friendly", "attentive", "quality", "presentation", "warm hospitality"],
   testimonials: [
     {
-      name: "Max",
+      name: "Guest name",
       rating: 5,
-      text: "It makes a very good first impression. The staff is extremely friendly, welcoming, and attentive, which really enhances the overall dining experience. The food is tasty and nicely presented, with clear attention to quality.",
-      time: "4 months ago",
-      verified: true,
+      text: "Sample review text. A guest's comment about the food and service would go here.",
+      time: "Placeholder",
+      sample: true,
     },
     {
-      name: "Guest Reviewer",
+      name: "Guest name",
       rating: 5,
-      text: "I am happy with your warm hospitality, tasty foods and the place. A truly memorable dining experience in Riyadh.",
-      time: "1 year ago",
-      verified: true,
+      text: "Sample review text. A guest's comment about the atmosphere would go here.",
+      time: "Placeholder",
+      sample: true,
     },
   ],
   competitiveAdvantages: [
-    "Extremely friendly & welcoming staff (most mentioned in reviews)",
-    "Premium location inside Kingdom Centre, Al Olaya",
+    "Friendly, attentive table service",
+    "Central Riyadh location",
     "Late-night dining until 1 AM",
     "Attention to food presentation & quality",
     "Multiple service options: Dine-in, Takeaway & No-contact Delivery",
   ],
   faqs: [
     {
-      q: "Where is YÚ by Toki located?",
-      a: "We are located inside Kingdom Centre, Al Olaya, Riyadh 12214, Saudi Arabia — within the Al Mamlaka Social Dining hall. We are open late, closing at 1 AM.",
+      q: "Where is Lantern & Ash located?",
+      a: "This is a concept demo, so there is no real location. A live site would show the restaurant's address and opening hours here.",
     },
     {
       q: "Do you offer delivery or takeaway?",
@@ -83,15 +80,15 @@ const BUSINESS = {
     },
     {
       q: "What are your most popular dishes?",
-      a: "Our guests consistently praise our Xiao Long Bao (soup dumplings), Crispy Duck, and Chicken Sweet & Sour. Each dish is prepared with attention to authentic flavors and beautiful presentation.",
+      a: "Our signature dishes are Xiao Long Bao (soup dumplings), Crispy Duck, and Chicken Sweet & Sour. Each dish is prepared with attention to authentic flavors and beautiful presentation.",
     },
     {
       q: "Do I need a reservation?",
-      a: "Reservations are recommended, especially during peak dining hours. You can call us directly at +966 54 097 0312 or send a WhatsApp message to secure your table.",
+      a: "Reservations are recommended, especially during peak dining hours. You can call us directly at +966 5X XXX XXXX or send a WhatsApp message to secure your table.",
     },
     {
       q: "Is the restaurant family-friendly?",
-      a: "Absolutely. Our warm hospitality and attentive service make YÚ by Toki a welcoming destination for families, couples, and groups looking for quality Chinese cuisine in Riyadh.",
+      a: "Absolutely. Our warm hospitality and attentive service make Lantern & Ash a welcoming destination for families, couples, and groups looking for quality Chinese cuisine in Riyadh.",
     },
   ],
 };
@@ -226,58 +223,16 @@ export default function LandingPage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappLink = `https://wa.me/${BUSINESS.phone.replace(/\D/g, "")}`;
-  const telLink = `tel:${BUSINESS.phone}`;
-  const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address)}`;
+  // Demo only: contact buttons scroll to the location section instead of calling anyone.
+  const whatsappLink = "#location";
+  const telLink = "#location";
 
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100 font-sans selection:bg-red-500/30 selection:text-red-200">
-      {/* ============================================================
-          SCHEMA.ORG JSON-LD
-      ============================================================ */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Restaurant",
-            name: BUSINESS.name,
-            image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Kingdom Centre, Al Olaya",
-              addressLocality: "Riyadh",
-              postalCode: "12214",
-              addressCountry: "SA",
-            },
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: 24.7111,
-              longitude: 46.6744,
-            },
-            telephone: BUSINESS.phone,
-            priceRange: "$$$",
-            servesCuisine: "Chinese",
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: BUSINESS.rating,
-              reviewCount: BUSINESS.reviewCount,
-            },
-            openingHours: "Mo-Su 12:00-01:00",
-            acceptsReservations: "True",
-            hasMenu: "True",
-            url: "https://yubytoki.com",
-            areaServed: {
-              "@type": "City",
-              name: "Riyadh",
-            },
-            containedInPlace: {
-              "@type": "ShoppingCenter",
-              name: "Kingdom Centre",
-            },
-          }),
-        }}
-      />
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] whitespace-nowrap rounded-full bg-red-900 px-4 py-2 text-xs font-medium text-white shadow-lg ring-1 ring-white/20">
+        Concept demo, not a real business
+      </div>
+
 
       {/* ============================================================
           NAVIGATION
@@ -291,10 +246,10 @@ export default function LandingPage() {
           <div className="flex items-center justify-between h-20">
             <a href="#" className="flex items-center gap-2">
               <div className="w-10 h-10 bg-gradient-to-br from-red-700 to-red-900 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">YÚ</span>
+                <span className="text-white font-bold text-lg">L</span>
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
-                by <span className="text-amber-500">Toki</span>
+                Lantern &amp; <span className="text-amber-500">Ash</span>
               </span>
             </a>
 
@@ -411,7 +366,7 @@ export default function LandingPage() {
               <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 mb-8">
                 <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
                 <span className="text-sm font-medium text-gray-300">
-                  {BUSINESS.rating} Stars · {BUSINESS.reviewCount}+ Reviews · Kingdom Centre
+                  Dim sum · Roast duck · Late dining
                 </span>
               </motion.div>
 
@@ -436,7 +391,7 @@ export default function LandingPage() {
                 className="text-lg md:text-xl text-gray-400 max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed"
               >
                 Experience warm hospitality, meticulously crafted dishes, and an unforgettable dining atmosphere
-                at <strong className="text-white">Kingdom Centre, Al Olaya</strong>. Where every plate tells a story
+                in the <strong className="text-white">heart of Riyadh</strong>. Where every plate tells a story
                 of tradition and quality.
               </motion.p>
 
@@ -456,7 +411,7 @@ export default function LandingPage() {
                   <Clock className="w-4 h-4" /> Open until 1 AM
                 </span>
                 <span className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4" /> Al Olaya, Riyadh
+                  <MapPin className="w-4 h-4" /> Riyadh
                 </span>
                 <span className="flex items-center gap-2">
                   <Truck className="w-4 h-4" /> Delivery Available
@@ -519,15 +474,12 @@ export default function LandingPage() {
           >
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
-                <div className="flex items-center justify-center gap-1 mb-2">
-                  <span className="text-4xl font-bold text-white">{BUSINESS.rating}</span>
-                  <Star className="w-6 h-6 text-amber-400 fill-amber-400" />
-                </div>
-                <p className="text-sm text-gray-400">Average Rating</p>
+                <p className="text-4xl font-bold text-white mb-2">3</p>
+                <p className="text-sm text-gray-400">Signature Dishes</p>
               </div>
               <div>
-                <p className="text-4xl font-bold text-white mb-2">{BUSINESS.reviewCount}+</p>
-                <p className="text-sm text-gray-400">Happy Reviews</p>
+                <p className="text-4xl font-bold text-white mb-2">7</p>
+                <p className="text-sm text-gray-400">Days a Week</p>
               </div>
               <div>
                 <p className="text-4xl font-bold text-white mb-2">1 AM</p>
@@ -576,9 +528,8 @@ export default function LandingPage() {
                   </div>
                   <div className="relative rounded-2xl overflow-hidden aspect-square bg-gray-800 flex items-center justify-center">
                     <div className="text-center p-6">
-                      <p className="text-3xl font-bold text-amber-500 mb-1">4.8</p>
-                      <StarRating rating={4.8} size="sm" />
-                      <p className="text-xs text-gray-400 mt-2">Top Rated</p>
+                      <ChefHat className="w-10 h-10 text-amber-500 mx-auto" />
+                      <p className="text-xs text-gray-400 mt-2">Made to order</p>
                     </div>
                   </div>
                 </div>
@@ -593,14 +544,13 @@ export default function LandingPage() {
             >
               <SectionHeading subtitle="Our Story" title="Where Tradition Meets Riyadh" align="left" />
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg leading-relaxed mb-6">
-                Nestled within the iconic <strong className="text-white">Kingdom Centre</strong> in the heart of Al Olaya,{" "}
-                <strong className="text-white">YÚ by Toki</strong> brings the soul of authentic Chinese cuisine to Riyadh.
-                Our name — <em className="text-amber-400">YÚ</em> — symbolizes abundance and excellence, values we pour into every dish.
+                In the heart of Riyadh, <strong className="text-white">Lantern &amp; Ash</strong> brings the soul of authentic Chinese
+                cuisine to the city. Our name comes from <em className="text-amber-400">lantern light and wood-fire cooking</em>, the two things every table shares.
               </motion.p>
               <motion.p variants={fadeInUp} className="text-gray-400 text-lg leading-relaxed mb-8">
                 From the delicate folds of our <strong className="text-white">Xiao Long Bao</strong> to the golden crisp of our
                 signature <strong className="text-white">Crispy Duck</strong>, every plate is a testament to meticulous
-                craftsmanship. Our guests consistently describe our team as "extremely friendly, welcoming, and attentive" —
+                craftsmanship. Our team looks after every table the same way,
                 because hospitality is not just our service, it is our culture.
               </motion.p>
 
@@ -608,7 +558,7 @@ export default function LandingPage() {
                 {[
                   { icon: Heart, label: "Warm Hospitality" },
                   { icon: Award, label: "Premium Quality" },
-                  { icon: ShieldCheck, label: "Trusted by 94+ Guests" },
+                  { icon: ShieldCheck, label: "Fresh Ingredients" },
                   { icon: Sparkles, label: "Exquisite Presentation" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/5">
@@ -653,7 +603,7 @@ export default function LandingPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent" />
                     <div className="absolute top-4 right-4 bg-amber-500/90 backdrop-blur-sm text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
-                      {dish.mentions}x Mentioned
+                      Signature
                     </div>
                   </div>
                   <div className="p-6">
@@ -701,7 +651,7 @@ export default function LandingPage() {
       ============================================================ */}
       <section className="py-24 md:py-32 px-4">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading subtitle="Why Dine With Us" title="The YÚ by Toki Difference" />
+          <SectionHeading subtitle="Why Dine With Us" title="The Lantern & Ash Difference" />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {BUSINESS.competitiveAdvantages.map((advantage, index) => (
@@ -731,7 +681,7 @@ export default function LandingPage() {
       ============================================================ */}
       <section id="reviews" className="py-24 md:py-32 px-4 bg-gray-900/50">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading subtitle="Guest Reviews" title="What Riyadh Says About Us" />
+          <SectionHeading subtitle="Guest Reviews" title="How Reviews Would Appear" />
 
           <div className="grid md:grid-cols-2 gap-8">
             {BUSINESS.testimonials.map((testimonial, index) => (
@@ -760,9 +710,9 @@ export default function LandingPage() {
                         <p className="text-sm text-gray-500">{testimonial.time}</p>
                       </div>
                     </div>
-                    {testimonial.verified && (
+                    {testimonial.sample && (
                       <span className="flex items-center gap-1 text-xs text-green-400 bg-green-900/20 px-3 py-1 rounded-full">
-                        <ShieldCheck className="w-3 h-3" /> Verified
+                        <ShieldCheck className="w-3 h-3" /> Sample
                       </span>
                     )}
                   </div>
@@ -778,7 +728,7 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="mt-16 text-center"
           >
-            <p className="text-sm text-gray-500 uppercase tracking-widest mb-6">Most Mentioned by Guests</p>
+            <p className="text-sm text-gray-500 uppercase tracking-widest mb-6">What we focus on</p>
             <div className="flex flex-wrap justify-center gap-3">
               {BUSINESS.keywords.map((keyword) => (
                 <span
@@ -798,7 +748,7 @@ export default function LandingPage() {
       ============================================================ */}
       <section className="py-24 md:py-32 px-4">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading subtitle="Gallery" title="The YÚ Experience" />
+          <SectionHeading subtitle="Gallery" title="The Lantern & Ash Experience" />
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
@@ -883,7 +833,7 @@ export default function LandingPage() {
       ============================================================ */}
       <section id="location" className="py-24 md:py-32 px-4">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading subtitle="Find Us" title="Visit YÚ by Toki" />
+          <SectionHeading subtitle="Find Us" title="Visit Lantern & Ash" />
 
           <div className="grid lg:grid-cols-2 gap-12">
             <motion.div
@@ -900,7 +850,6 @@ export default function LandingPage() {
                     <div>
                       <h3 className="font-semibold text-white mb-1">Address</h3>
                       <p className="text-gray-400">{BUSINESS.address}</p>
-                      <p className="text-sm text-amber-500 mt-1">Located in: {BUSINESS.locatedIn}</p>
                     </div>
                   </div>
 
@@ -932,26 +881,6 @@ export default function LandingPage() {
                       </div>
                     </div>
                   </div>
-
-                  <div className="pt-4 border-t border-white/5">
-                    <p className="text-sm text-gray-500 mb-3">Local SEO Keywords:</p>
-                    <div className="flex flex-wrap gap-2">
-                      {[
-                        "Chinese restaurant Riyadh",
-                        "Al Olaya dining",
-                        "Kingdom Centre restaurant",
-                        "Best Chinese food Riyadh",
-                        "Late night dining Riyadh",
-                        "Social dining Riyadh",
-                        "Xiao Long Bao Riyadh",
-                        "Premium Chinese cuisine Saudi Arabia",
-                      ].map((kw) => (
-                        <span key={kw} className="text-xs px-3 py-1 rounded-full bg-white/5 text-gray-400">
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </GlassCard>
             </motion.div>
@@ -962,25 +891,10 @@ export default function LandingPage() {
               viewport={{ once: true }}
               className="relative rounded-2xl overflow-hidden border border-white/10 bg-gray-800"
             >
-              <iframe
-                title="YÚ by Toki Location"
-                src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.553!2d46.6744!3d24.7111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQyJzQwLjAiTiA0NsKwNDAnMjguMCJF!5e0!3m2!1sen!2ssa!4v1`}
-                width="100%"
-                height="100%"
-                style={{ border: 0, minHeight: "400px" }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <a
-                href={mapLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-4 left-4 right-4 bg-gray-950/90 backdrop-blur-xl border border-white/10 text-white text-center py-3 rounded-xl font-medium hover:bg-gray-900 transition-colors"
-              >
-                <Navigation className="w-4 h-4 inline-block mr-2" />
-                Get Directions on Google Maps
-              </a>
+              <div className="flex h-full min-h-[400px] flex-col items-center justify-center gap-3 px-6 text-center text-gray-400">
+                <MapPin className="w-10 h-10 text-red-400" />
+                The location map goes here
+              </div>
             </motion.div>
           </div>
         </div>
@@ -1015,13 +929,12 @@ export default function LandingPage() {
             </h2>
 
             <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
-              Join 94+ satisfied guests who have made YÚ by Toki their favorite Chinese dining destination in Riyadh.
-              Call, WhatsApp, or visit us at Kingdom Centre — we are open until 1 AM.
+              Dim sum, roast duck and a table waiting for you. We are open until 1 AM.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
               <CTAButton href={telLink} variant="primary" icon={Phone}>
-                Call +966 54 097 0312
+                Call to Reserve
               </CTAButton>
               <CTAButton href={whatsappLink} variant="secondary" icon={MessageCircle}>
                 WhatsApp Booking
@@ -1052,15 +965,15 @@ export default function LandingPage() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 bg-gradient-to-br from-red-700 to-red-900 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">YÚ</span>
+                  <span className="text-white font-bold text-sm">L</span>
                 </div>
                 <span className="text-lg font-bold text-white">
-                  by <span className="text-amber-500">Toki</span>
+                  Lantern &amp; <span className="text-amber-500">Ash</span>
                 </span>
               </div>
               <p className="text-gray-500 text-sm leading-relaxed">
                 Premium Chinese dining in the heart of Riyadh. Authentic flavors, warm hospitality, and an unforgettable
-                experience at Kingdom Centre.
+                experience.
               </p>
             </div>
 
@@ -1096,13 +1009,10 @@ export default function LandingPage() {
 
           <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm text-gray-600">
-              © {new Date().getFullYear()} YÚ by Toki. All rights reserved.
+              © {new Date().getFullYear()} Lantern & Ash. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
-              <StarRating rating={BUSINESS.rating} size="sm" />
-              <span className="text-sm text-gray-500">
-                {BUSINESS.rating} · {BUSINESS.reviewCount} Google Reviews
-              </span>
+              <span className="text-sm text-gray-500">Concept demo by Hatem Mohamed</span>
             </div>
           </div>
         </div>
